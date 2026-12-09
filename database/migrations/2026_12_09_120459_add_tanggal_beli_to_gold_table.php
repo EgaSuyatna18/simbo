@@ -11,10 +11,8 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('mbo', function (Blueprint $table) {
-            $table->string('lokasi', 255)->nullable();
-            $table->text('keterangan')->nullable();
-            $table->integer('nilai')->nullable();
+        Schema::table('gold', function (Blueprint $table) {
+            $table->dateTime('tanggal_beli')->useCurrent();
         });
     }
 
@@ -23,8 +21,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('mbo', function (Blueprint $table) {
-            $table->dropColumn(['lokasi', 'keterangan', 'nilai']);
+        Schema::table('gold', function (Blueprint $table) {
+            $table->dropColumn('tanggal_beli');
         });
     }
 };

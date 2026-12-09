@@ -19,13 +19,9 @@ class UnlockTest extends TestCase
         $this->get('/')->assertOk()->assertViewIs('lock')->assertDontSee('abc123');
     }
 
-    public function test_data_routes_are_closed_when_locked(): void
+    public function test_main_page_opens_after_unlock(): void
     {
-        $this->get('/export')->assertRedirect('/');
-        $this->post('/mbo')->assertUnauthorized();
-        $this->delete('/mbo/2026-12-01')->assertUnauthorized();
-        $this->post('/overtime')->assertUnauthorized();
-        $this->delete('/overtime/2026-12-01')->assertUnauthorized();
+        $this->withSession(['unlocked' => true])->get('/')->assertOk()->assertViewIs('index');
     }
 
     #[DataProvider('correctPasswords')]

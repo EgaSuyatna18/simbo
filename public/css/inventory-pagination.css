@@ -1,0 +1,65 @@
+/* Pagination inventaris: 4 baris x 6 kolom per halaman, tanpa scrollbar */
+.inventory .items > section {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.5rem;
+  max-height: none;
+  overflow: hidden;
+}
+
+.inventory .pager {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem;
+  border-top: 1px solid hsl(var(--light-border) / 0.1);
+  user-select: none;
+}
+
+.inventory .pager button {
+  all: unset;
+  cursor: pointer;
+  padding: 0 0.75rem;
+  background-color: hsl(var(--main-color) / 0.3);
+  border-radius: 0.25rem;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.inventory .pager button:is(:hover, :focus-visible):not(:disabled) {
+  background-color: hsl(var(--main-color) / 0.6);
+}
+
+.inventory .pager button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Tab berisi teks: "All" dan tiga berat terbanyak */
+.inventory .tabs > div[data-tab] {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.75rem;
+  font-size: 1.5rem;
+  line-height: 32px;
+  white-space: nowrap;
+}
+
+/* Total harga di sebelah kiri tombol Add items */
+.button-group .cash {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: hsl(90 70% 70%);
+  font-size: 1.25rem;
+  user-select: none;
+}
+
+.button-group .cash div {
+  display: grid;
+  place-items: center;
+}
+
+/* Total harga dari kolom price: merah, di sebelah kiri total berat */
+.inventory .footer .cash.cost {
+  color: hsl(var(--danger));
+}

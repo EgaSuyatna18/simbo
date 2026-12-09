@@ -11,9 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('mbo', function (Blueprint $table) {
+        Schema::create('gold', function (Blueprint $table) {
             $table->id();
-            $table->date('tanggal');
+            $table->integer('price');
+            $table->integer('weight');
+            $table->enum('unit', ['gram', 'kilogram', 'ounce']);
+            $table->string('merek', 255);
+            $table->text('keterangan');
         });
     }
 
@@ -22,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('mbo');
+        Schema::dropIfExists('gold');
     }
 };

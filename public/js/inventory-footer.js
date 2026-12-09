@@ -1,4 +1,4 @@
-// Footer inventory: total harga pasar (harga emas per polling), total harga beli (berat x price), dan total berat.
+// Footer inventory: total harga pasar (harga emas per polling), total harga beli (jumlah price), dan total berat.
 const FOOTER_GRAMS_PER_UNIT = { gram: 1, kilogram: 1000, ounce: 28.349523125 };
 const footerNumber = new Intl.NumberFormat('id-ID', { maximumFractionDigits: 2 });
 
@@ -10,9 +10,9 @@ function totalGrams() {
   return goldCells().reduce((sum, cell) => sum + gramsOf(cell), 0);
 }
 
-// Total berat (gram) dikali kolom price tiap item
+// Jumlah kolom price semua item, tanpa dikali apa pun
 function totalCost() {
-  return goldCells().reduce((sum, cell) => sum + gramsOf(cell) * Number(cell.dataset.price), 0);
+  return goldCells().reduce((sum, cell) => sum + Number(cell.dataset.price), 0);
 }
 
 // Dipanggil inventory.js, inventory-modal.js dan inventory-pagination.js setiap isi inventory berubah,

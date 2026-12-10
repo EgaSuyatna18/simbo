@@ -12,6 +12,17 @@ const jam = new Intl.DateTimeFormat('id-ID', { hour: '2-digit', minute: '2-digit
 
 const points = [];
 
+const GOLD_GRAMS_PER_UNIT = { gram: 1, kilogram: 1000, ounce: 28.349523125 };
+
+// Harga per gram tiap item di inventory (price item dibagi beratnya dalam gram), tanpa duplikat
+function itemPricesPerGram() {
+  const values = Array.from(document.querySelectorAll('.items .gold-item'))
+    .map((cell) => Number(cell.dataset.price) / (Number(cell.dataset.weight) * GOLD_GRAMS_PER_UNIT[cell.dataset.unit]))
+    .filter((value) => Number.isFinite(value) && value > 0);
+
+  return [...new Set(values)];
+}
+
 function draw() {
   // Accordion tertutup: canvas belum punya ukuran
   if (!canvas.clientWidth) {
@@ -30,8 +41,9 @@ function draw() {
 
   const pad = { top: 10, right: 12, bottom: 24, left: 86 };
   const values = points.map((p) => p.price);
-  let min = Math.min(...values);
-  let max = Math.max(...values);
+  const itemLines = itemPricesPerGram();
+  let min = Math.min(...values, ...itemLines);
+  let max = Math.max(...values, ...itemLines);
   if (min === max) { min -= 1; max += 1; }
   const margin = (max - min) * 0.1;
   min -= margin;
@@ -79,6 +91,17 @@ function draw() {
   ctx.beginPath();
   points.forEach((p, i) => (i ? ctx.lineTo(x(i), y(p.price)) : ctx.moveTo(x(i), y(p.price))));
   ctx.stroke();
+
+  // Garis lurus per item: merah di bawah harga real, hijau di atas harga real
+  const terbaru = points.at(-1).price;
+  ctx.lineWidth = 1.5;
+  itemLines.forEach((value) => {
+    ctx.strokeStyle = value < terbaru ? '#dc2626' : '#16a34a';
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y(value));
+    ctx.lineTo(width - pad.right, y(value));
+    ctx.stroke();
+  });
 
   ctx.fillStyle = garis;
   ctx.beginPath();

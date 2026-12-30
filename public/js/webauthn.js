@@ -121,7 +121,8 @@
   PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()
     .then((available) => {
       if (!available) return;
-      card.hidden = false;
+      button.hidden = false;
+      if (statusEl) statusEl.hidden = false;
       renderState();
     })
     .catch(() => {});

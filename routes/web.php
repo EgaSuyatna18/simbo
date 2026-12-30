@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ExportController;
+use App\Http\Controllers\LogoutController;
 use App\Http\Controllers\MboController;
 use App\Http\Controllers\OvertimeController;
 use App\Http\Controllers\UnlockController;
@@ -28,4 +29,6 @@ Route::middleware(EnsureUnlocked::class)->group(function () {
     Route::post('/webauthn/register', [WebAuthnController::class, 'register']);
     Route::delete('/webauthn/{credentialId}', [WebAuthnController::class, 'destroy'])
         ->where('credentialId', '[A-Za-z0-9\-_]+');
+
+    Route::post('/logout', LogoutController::class);
 });

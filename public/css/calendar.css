@@ -698,12 +698,41 @@ fieldset.cal-01-field legend {
   gap: 10px;
 }
 
-.cal-01-webauthn-card[hidden] {
-  display: none;
-}
-
 .cal-01-webauthn-info {
   font-size: 12px;
   color: var(--muted, #94a3b8);
   text-align: center;
+}
+
+.cal-01-session-actions {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.cal-01-session-actions > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.cal-01-session-actions > [hidden] {
+  display: none;
+}
+
+.cal-01-session-form {
+  display: flex;
+}
+
+.cal-01-session-actions .cal-01-btn {
+  width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.cal-01-btn--logout {
+  color: var(--text);
 }

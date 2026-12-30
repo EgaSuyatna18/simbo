@@ -84,9 +84,15 @@
       <button type="button" class="cal-01-btn cal-01-btn--export" id="export-buka">Eksport</button>
     </div>
 
-    <div class="cal-01-mini-card cal-01-webauthn-card" id="webauthn-card" hidden>
-      <div class="cal-01-webauthn-info" id="webauthn-status"></div>
-      <button type="button" class="cal-01-btn cal-01-btn--primary" id="webauthn-toggle">Aktifkan Sidik Jari</button>
+    <div class="cal-01-mini-card cal-01-webauthn-card" id="webauthn-card">
+      <div class="cal-01-webauthn-info" id="webauthn-status" hidden></div>
+      <div class="cal-01-session-actions">
+        <button type="button" class="cal-01-btn cal-01-btn--primary" id="webauthn-toggle" hidden>Aktifkan Sidik Jari</button>
+        <form action="{{ url('logout') }}" method="post" class="cal-01-session-form">
+          @csrf
+          <button type="submit" class="cal-01-btn cal-01-btn--logout">Logout</button>
+        </form>
+      </div>
     </div>
 
   </div>

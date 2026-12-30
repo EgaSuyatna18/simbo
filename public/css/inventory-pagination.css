@@ -59,7 +59,7 @@
   place-items: center;
 }
 
-/* Total harga dari kolom price: merah, di sebelah kiri total berat */
+/* Total harga dari kolom price: hijau seperti rata-rata per gram */
 .inventory .footer .cash.cost {
-  color: hsl(var(--danger));
+  color: hsl(90 70% 70%);
 }

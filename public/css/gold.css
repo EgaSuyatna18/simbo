@@ -13,7 +13,8 @@ body {
 }
 
 .gold-section {
-  width: 100%;
+  --width: 400px;
+  width: min(var(--width), 100%);
   font-family: 'Lato', sans-serif;
   color: #1c1b17;
   letter-spacing: normal;

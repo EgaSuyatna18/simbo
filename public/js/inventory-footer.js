@@ -19,10 +19,11 @@ function totalCost() {
 // serta oleh gold.js pada setiap polling harga
 function updateInventory() {
   const grams = totalGrams();
-  const pricePerGram = window.goldPricePerGram ?? 0;
+  const cost = totalCost();
+  const avgPerGram = grams > 0 ? cost / grams : 0;
 
-  document.getElementById('inventory-value').textContent = formatRupiah(grams * pricePerGram);
-  document.getElementById('inventory-cost').textContent = formatRupiah(totalCost());
+  document.getElementById('inventory-value').textContent = formatRupiah(avgPerGram);
+  document.getElementById('inventory-cost').textContent = formatRupiah(cost);
   document.getElementById('inventory-weight').textContent = grams >= 1000 ? footerNumber.format(grams / 1000) + 'kg' : footerNumber.format(grams) + 'g';
 }
 

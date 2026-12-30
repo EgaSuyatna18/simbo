@@ -62,4 +62,12 @@ class UnlockTest extends TestCase
 
         $this->postJson('/unlock', ['password' => 'x'])->assertTooManyRequests();
     }
+
+    public function test_logout_clears_unlocked_session(): void
+    {
+        $this->withSession(['unlocked' => true])
+            ->post('/logout')
+            ->assertRedirect('/')
+            ->assertSessionMissing('unlocked');
+    }
 }

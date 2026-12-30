@@ -173,3 +173,44 @@
 .items .gold-item {
   cursor: pointer;
 }
+
+.merek-form-row {
+  display: flex;
+  gap: 8px;
+}
+
+.merek-form-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.merek-list {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.merek-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border: 1px solid hsl(0 0% 91% / 0.25);
+  border-radius: 0.25rem;
+}
+
+.merek-list-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.merek-list-actions button {
+  cursor: pointer;
+  padding: 2px 8px;
+}

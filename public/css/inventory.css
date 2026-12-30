@@ -410,3 +410,81 @@ body {
     }
   }
 }
+
+.session-card {
+  --width: 400px;
+  width: min(var(--width), 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid hsl(var(--light-border) / 0.5);
+  border-radius: 0.25rem;
+}
+
+.session-status {
+  font-size: 0.75rem;
+  color: hsl(var(--light-border) / 0.85);
+  text-align: center;
+  letter-spacing: normal;
+}
+
+.session-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+.session-actions:has(> #webauthn-toggle[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.session-actions > [hidden] {
+  display: none;
+}
+
+.session-form {
+  display: flex;
+  min-width: 0;
+}
+
+.session-btn {
+  appearance: none;
+  background: none;
+  font: inherit;
+  box-sizing: border-box;
+  cursor: pointer;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0.45rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 0.25rem;
+  font-size: 0.875rem;
+  letter-spacing: normal;
+  color: hsl(var(--light));
+  border: 1px solid hsl(var(--light-border) / 0.5);
+}
+
+.session-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.session-btn--primary {
+  background-color: hsl(142 60% 35% / 0.9);
+  border-color: transparent;
+}
+
+.session-btn--danger {
+  background-color: hsl(var(--danger) / 0.9);
+  border-color: transparent;
+}
+
+.session-btn--logout {
+  background-color: hsl(var(--light-border) / 0.15);
+}

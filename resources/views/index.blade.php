@@ -138,13 +138,38 @@
   </button>
 </div>
 
+<div class="session-card" id="webauthn-card">
+  <div class="session-status" id="webauthn-status" hidden></div>
+  <div class="session-actions">
+    <button type="button" class="session-btn session-btn--primary" id="webauthn-toggle" hidden>Aktifkan Sidik Jari</button>
+    <form action="{{ url('logout') }}" method="post" class="session-form">
+      @csrf
+      <button type="submit" class="session-btn session-btn--logout">Logout</button>
+    </form>
+  </div>
+</div>
+
+<div class="session-card merek-card">
+  <button type="button" class="session-btn session-btn--logout" id="open-merek-modal">Kelola Merek</button>
+</div>
+
 <details class="gold-section">
   <summary>
     <h2>Harga Emas</h2>
     <strong id="gold-price">-</strong>
     <span id="gold-change"></span>
   </summary>
-  <canvas id="gold-chart"></canvas>
+  <div class="gold-quick-toggles" id="gold-quick-toggles"></div>
+  <div id="gold-chart"></div>
+</details>
+
+<details class="gold-section chart-settings-section" id="chart-settings-section">
+  <summary>
+    <h2>Chart Setting</h2>
+  </summary>
+  <div class="chart-settings-body" id="chart-settings-body">
+    <p class="chart-settings-loading">Memuat pengaturan...</p>
+  </div>
 </details>
 
 <dialog id="item-modal" class="item-modal">
@@ -173,7 +198,7 @@
       </label>
       <label class="field">
         <span>Merek</span>
-        <input type="text" name="merek" maxlength="255" required>
+        <select name="merek" id="item-merek-select" required></select>
       </label>
       <label class="field">
         <span>Tanggal beli</span>
@@ -199,11 +224,34 @@
   </form>
 </dialog>
 
+<dialog id="merek-modal" class="item-modal">
+  <form id="merek-form" autocomplete="off">
+    <div class="modal-title">
+      <h1>Kelola Merek</h1>
+      <button type="button" id="merek-close" aria-label="Tutup">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="merek-form-row">
+        <input type="text" id="merek-input" placeholder="Nama merek" maxlength="255" required>
+        <button type="submit" id="merek-submit">Tambah</button>
+        <button type="button" id="merek-cancel-edit" style="display: none">Batal</button>
+      </div>
+      <p id="merek-error" role="alert"></p>
+      <ul class="merek-list" id="merek-list"></ul>
+    </div>
+  </form>
+</dialog>
+
+    <script src="https://unpkg.com/lightweight-charts@4.2.1/dist/lightweight-charts.standalone.production.js"></script>
+    <script src="{{ asset('js/merek.js') }}"></script>
+    <script src="{{ asset('js/chart-settings.js') }}"></script>
     <script src="{{ asset('js/gold.js') }}"></script>
     <script src="{{ asset('js/inventory.js') }}"></script>
     <script src="{{ asset('js/inventory-pagination.js') }}"></script>
     <script src="{{ asset('js/inventory-modal.js') }}"></script>
     <script src="{{ asset('js/inventory-sort.js') }}"></script>
     <script src="{{ asset('js/inventory-footer.js') }}"></script>
+    <script src="{{ asset('js/webauthn.js') }}"></script>
 </body>
 </html>

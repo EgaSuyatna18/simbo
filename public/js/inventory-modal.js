@@ -67,6 +67,16 @@
     editing = cell;
     form.reset();
     FIELDS.forEach((name) => {
+      if (name === 'merek') {
+        const select = form.elements.merek;
+        const val = cell.dataset.merek;
+        if (val && !Array.from(select.options).some((opt) => opt.value === val)) {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = val;
+          select.appendChild(opt);
+        }
+      }
       form.elements[name].value = cell.dataset[name];
     });
     title.textContent = 'Edit item';

@@ -84,6 +84,11 @@
       <button type="button" class="cal-01-btn cal-01-btn--export" id="export-buka">Eksport</button>
     </div>
 
+    <div class="cal-01-mini-card cal-01-webauthn-card" id="webauthn-card" hidden>
+      <div class="cal-01-webauthn-info" id="webauthn-status"></div>
+      <button type="button" class="cal-01-btn cal-01-btn--primary" id="webauthn-toggle">Aktifkan Sidik Jari</button>
+    </div>
+
   </div>
 </div>
 
@@ -176,5 +181,6 @@
     <script src="{{ asset('js/calendar.js') }}"></script>
     <script src="{{ asset('js/lembur.js') }}"></script>
     <script src="{{ asset('js/export.js') }}"></script>
+    <script src="{{ asset('js/webauthn.js') }}"></script>
 </body>
 </html>
